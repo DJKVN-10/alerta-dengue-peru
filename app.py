@@ -15,7 +15,7 @@ import panel as PN
 st.set_page_config(page_title='Alerta temprana de dengue – Perú', page_icon='🦟', layout='wide',
                    initial_sidebar_state='collapsed')
 st.markdown("""<style>
-.block-container {padding-top: .8rem; padding-bottom: .5rem; max-width: 1640px;}
+.block-container {padding-top: 2.8rem; padding-bottom: .5rem; max-width: 1640px;}
 button[role="tab"] p {font-size: 1.1rem !important; font-weight: 600;}
 .kpi {border-top: 6px solid; border-radius: 10px; background: #fafafa; padding: 10px 16px 8px 16px; height: 100%;}
 .kpi .n {font-size: 2.6rem; font-weight: 700; line-height: 1.1;}
