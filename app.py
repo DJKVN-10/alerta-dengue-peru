@@ -23,6 +23,7 @@ button[role="tab"] p {font-size: 1.1rem !important; font-weight: 600;}
 .accion {background: #f6f4ef; border-left: 8px solid; border-radius: 8px; padding: 12px 18px; font-size: 1.05rem;}
 .gancho {background: #1D2129; color: #fff; border-radius: 12px; padding: 22px 28px; font-size: 1.35rem; line-height: 1.5;}
 .gancho b {color: #ffb36b;}
+.st-key-sem_ant button, .st-key-sem_sig button {padding: 0 !important; min-width: 0 !important; min-height: 2.4rem; width: 100%;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -82,9 +83,9 @@ c0.markdown(f"<span style='font-size:.8rem;background:{_b[0]};color:{_b[1]};bord
             unsafe_allow_html=True)
 if _f != 'vivo':
     c0.button('● Ir al pronóstico en vivo', on_click=ir_vivo, type='primary')
-c1.button('◀', help='Semana anterior', on_click=mover, args=(-1,))
+c1.button('◀', help='Semana anterior', on_click=mover, args=(-1,), key='sem_ant')
 c2.select_slider('Semana de emisión', options=TS, key='t_sel', format_func=ETQ.get)
-c3.button('▶', help='Semana siguiente', on_click=mover, args=(1,))
+c3.button('▶', help='Semana siguiente', on_click=mover, args=(1,), key='sem_sig')
 etiqueta = c4.selectbox('Modelo', list(V.MODOS.values()))
 modelo = {v: k for k, v in V.MODOS.items()}[etiqueta]
 ver_real = c5.toggle('Mostrar lo que ocurrió', help='Revela los casos observados después de la semana elegida.')
