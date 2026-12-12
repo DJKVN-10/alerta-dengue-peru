@@ -1,0 +1,7 @@
+modelo,rojo_%_semanas,rojo_acierta_%,verde_%_semanas,verde_acierta_%
+persistencia,46.2,85.2,28.0,94.8
+estacional_ingenuo,47.0,47.8,14.7,52.3
+sarima,47.1,85.5,14.1,97.1
+binomial_negativa,49.7,82.1,13.4,97.4
+lightgbm,46.3,85.8,14.6,97.0
+ensamble,47.0,86.1,13.8,97.5

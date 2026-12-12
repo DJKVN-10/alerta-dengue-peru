@@ -1,0 +1,5 @@
+{
+ "ensamble": "error 18,7 % menor que la persistencia a 4 semanas y 29,4 % menor a 8; acierta el 35,8 % de las semanas en que la situación cambia (persistencia: 19,1 %); anticipó 12,1 % (4 sem) y 18,2 % (8 sem) de 33 inicios de brote; cuando marca rojo hubo epidemia el 86,1 % de las veces.",
+ "lightgbm": "error 15,0 % menor que la persistencia a 4 semanas y 28,4 % menor a 8; acierta el 41,1 % de las semanas en que la situación cambia (persistencia: 19,1 %); anticipó 18,2 % (4 sem) y 18,2 % (8 sem) de 33 inicios de brote; cuando marca rojo hubo epidemia el 85,8 % de las veces.",
+ "binomial_negativa": "error 26,6 % mayor que la persistencia a 4 semanas y 11,8 % mayor a 8; acierta el 31,7 % de las semanas en que la situación cambia (persistencia: 19,1 %); anticipó 24,2 % (4 sem) y 45,5 % (8 sem) de 33 inicios de brote; cuando marca rojo hubo epidemia el 82,1 % de las veces."
+}

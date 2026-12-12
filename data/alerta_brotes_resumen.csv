@@ -1,0 +1,7 @@
+modelo,anticipados_h4_%,anticipados_h4_tol1_%,casos_en_brotes_anticipados_h4_%,anticipados_h4_costa_%,anticipados_h4_selva_%,anticipados_h8_%,anticipados_h8_tol1_%,casos_en_brotes_anticipados_h8_%,anticipados_h8_costa_%,anticipados_h8_selva_%
+persistencia,12.1,18.2,6.7,22.2,8.3,18.2,24.2,15.1,22.2,16.7
+estacional_ingenuo,30.3,33.3,10.6,33.3,29.2,30.3,33.3,10.6,33.3,29.2
+sarima,12.1,18.2,9.4,22.2,8.3,15.2,15.2,10.7,22.2,12.5
+binomial_negativa,24.2,30.3,23.4,22.2,25.0,45.5,54.5,27.3,33.3,50.0
+lightgbm,18.2,27.3,19.5,22.2,16.7,18.2,27.3,21.9,22.2,16.7
+ensamble,12.1,24.2,21.7,22.2,8.3,18.2,24.2,16.8,22.2,16.7

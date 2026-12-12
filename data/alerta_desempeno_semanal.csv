@@ -1,0 +1,13 @@
+h,modelo,sensibilidad_%,precision_%,tasa_falsa_alarma_%,semanas_epidemicas_%,acierto_semanas_cambio_%,semanas_cambio
+4,persistencia,85.5,85.3,12.3,45.4,19.1,723
+4,estacional_ingenuo,48.8,47.2,45.5,45.4,44.0,723
+4,sarima,87.3,85.5,12.3,45.4,30.6,723
+4,binomial_negativa,88.5,82.1,16.0,45.4,31.7,723
+4,lightgbm,86.0,85.7,11.9,45.4,41.1,723
+4,ensamble,87.8,86.0,11.8,45.4,35.8,723
+8,persistencia,79.5,78.7,17.9,45.4,21.6,992
+8,estacional_ingenuo,48.8,47.2,45.5,45.4,43.3,992
+8,sarima,80.9,79.9,16.9,45.4,29.4,992
+8,binomial_negativa,87.5,71.9,28.4,45.4,33.3,992
+8,lightgbm,77.1,81.4,14.7,45.4,42.8,992
+8,ensamble,81.7,80.6,16.4,45.4,34.6,992

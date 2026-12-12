@@ -1,0 +1,16 @@
+prov,t_ini,semana_ini,anticipado_4sem,anticipado_8sem,semanas_de_aviso,departamento,provincia,zona
+1301,615,24,False,False,4,LA LIBERTAD,TRUJILLO,costa
+1302,620,29,False,False,0,LA LIBERTAD,ASCOPE,costa
+1401,613,22,False,False,6,LAMBAYEQUE,CHICLAYO,costa
+1601,623,32,False,False,1,LORETO,MAYNAS,selva
+1602,597,6,False,False,0,LORETO,ALTO AMAZONAS,selva
+2001,618,27,True,False,6,PIURA,PIURA,costa
+2004,605,14,False,False,2,PIURA,MORROPON,costa
+2005,622,31,False,False,0,PIURA,PAITA,costa
+2006,618,27,False,False,4,PIURA,SULLANA,costa
+2205,612,21,False,False,0,SAN MARTIN,LAMAS,selva
+2208,595,4,False,True,8,SAN MARTIN,RIOJA,selva
+2209,605,14,False,False,0,SAN MARTIN,SAN MARTIN,selva
+2401,624,33,True,True,8,TUMBES,TUMBES,costa
+2403,618,27,False,False,1,TUMBES,ZARUMILLA,costa
+2501,596,5,True,True,8,UCAYALI,CORONEL PORTILLO,selva

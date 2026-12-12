@@ -1,0 +1,26 @@
+{
+ "semana_ultima": 44,
+ "semana_publicada": 45,
+ "fin_ultima": "2026-11-07",
+ "corte_sala": "14-11-2026 (SE 45)",
+ "obj_4": "2026-11-29",
+ "obj_8": "2026-12-27",
+ "estados": {
+  "EPIDEMIA": 28,
+  "AMARILLO": 3,
+  "ALERTA": 3
+ },
+ "total_pron_4": 9688,
+ "total_pron_8": 7126,
+ "total_actual": 8000,
+ "total_mensual_4": 9688,
+ "total_mensual_8": 7126,
+ "total_estatico_4": 6424,
+ "total_estatico_8": 4631,
+ "alertas_nuevas": [
+  "BELLAVISTA",
+  "DATEM DEL MARAÑON",
+  "PICOTA"
+ ],
+ "modelo_vivo": "ensamble reentrenado con datos hasta la última semana consolidada"
+}
