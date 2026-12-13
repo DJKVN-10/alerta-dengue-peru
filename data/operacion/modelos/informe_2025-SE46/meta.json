@@ -1,0 +1,9 @@
+{
+ "nombre": "informe_2025-SE46",
+ "descripcion": "Modelo del informe: entrenado una sola vez con lo conocido hasta 2025-SE46",
+ "t_entrenamiento": 584,
+ "entrenado_hasta": "2025-SE46",
+ "fecha_datos": "2025-11-09",
+ "corte": "2026-11-28",
+ "creado": "2026-12-13T13:28:10"
+}

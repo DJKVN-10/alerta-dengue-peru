@@ -118,6 +118,61 @@ def fig_mapa(geo, w, alto=560):
     return fig
 
 
+# ---------- Mapa 3D (pydeck/deck.gl, incluido en Streamlit; sin teselas, funciona sin internet) ----------
+def _rgb(h):
+    return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def _anillos(g):
+    """Anillos exteriores de un Polygon/MultiPolygon como listas [lon, lat]."""
+    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    return [p[0] for p in polys]
+
+
+def _centro(anillo):
+    """Centroide de un anillo (fórmula del área)."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(anillo, anillo[1:] + anillo[:1]):
+        k = x0 * y1 - x1 * y0; a += k; cx += (x0 + x1) * k; cy += (y0 + y1) * k
+    return [cx / (3 * a), cy / (3 * a)] if a else list(map(float, anillo[0]))
+
+
+def deck_3d(geo, w, altura='casos', max_casos=5000.0):
+    """Mapa del semáforo (provincias coloreadas por estado) con una torre por provincia:
+    altura = casos de la semana o pronóstico a 4 semanas (escala raíz, comparable entre semanas)."""
+    import pydeck as pdk
+    ids = set(w.prov)
+    fila = w.set_index('prov')
+    col = 'casos_actuales' if altura == 'casos' else 'pron_4'
+    base, prov, torres = [], [], []
+    for f in geo['features']:
+        p = f['properties']['FIRST_IDPR']; an = _anillos(f['geometry'])
+        if p not in ids:
+            base += [{'polygon': r} for r in an]
+            continue
+        r = fila.loc[p]; v = max(float(r[col]), 0.0); rgb = _rgb(COLOR_E[r.estado])
+        info = {'nombre': nom(r.provincia), 'dep': nom(r.departamento), 'estado': NOMBRE_E[r.estado],
+                'casos': f'{r.casos_actuales:.0f}', 'umbral': f'{r.umbral_hoy:.0f}',
+                'p4': f'{r.pron_4:.0f}', 'u4': f'{r.umbral_4:.0f}', 'p8': f'{r.pron_8:.0f}'}
+        prov += [{'polygon': a, 'color': rgb + [150], **info} for a in an]
+        grande = max(an, key=len)
+        torres.append({'pos': _centro(grande), 'elev': 4000 + 430000 * (v / max_casos) ** 0.5, 'color': rgb, **info})
+    capas = [
+        pdk.Layer('PolygonLayer', base, get_polygon='polygon', get_fill_color=[236, 233, 227, 200],
+                  get_line_color=[255, 255, 255], line_width_min_pixels=0.5),
+        pdk.Layer('PolygonLayer', prov, get_polygon='polygon', get_fill_color='color', get_line_color=[255, 255, 255],
+                  line_width_min_pixels=1, pickable=True, auto_highlight=True, highlight_color=[37, 125, 224, 120]),
+        pdk.Layer('ColumnLayer', torres, get_position='pos', get_elevation='elev', get_fill_color='color',
+                  radius=15000, disk_resolution=24, extruded=True, pickable=True, auto_highlight=True,
+                  highlight_color=[37, 125, 224, 230], material={'ambient': 0.5, 'diffuse': 0.6, 'shininess': 24}),
+    ]
+    vista = pdk.ViewState(latitude=-7.9, longitude=-77.6, zoom=5.45, pitch=48, bearing=-16)
+    tip = {'html': '<b>{nombre}</b> ({dep})<br>{estado}<br>Casos esta semana: {casos} (umbral {umbral})'
+                   '<br>Pronóstico 4 sem: {p4} (umbral {u4})<br>Pronóstico 8 sem: {p8}',
+           'style': {'backgroundColor': 'rgba(20,20,20,.9)', 'color': 'white', 'fontSize': '14px'}}
+    return pdk.Deck(layers=capas, initial_view_state=vista, map_style=None, tooltip=tip)
+
+
 # ---------- Animación "▶ Evolución" ----------
 def fig_animacion(geo, S, modelo, alto=640, paso=1):
     s = S[S.modelo == modelo].sort_values(['t', 'prov'])
