@@ -277,7 +277,7 @@ with st.expander('Metodología, fuentes y validación'):
 - **Casos:** CDC Perú – Vigilancia epidemiológica de dengue (Plataforma Nacional de Datos Abiertos), 2015–2025; 2026
   (SE1–SE{VIVO.get('semana_ultima', 44)}) de la sala situacional de enfermedades metaxénicas del CDC, idéntica al CSV en 2021–2025.
   Verificación posterior sin reentrenar con el corte del 28-11-2026 (SE47): las 3 alertas nuevas terminaron en epidemia
-  (informe, Tabla 18).
+  (informe, Tabla 17).
 - **Clima:** NASA POWER (temperatura, lluvia, humedad) en el distrito con más casos de cada provincia.
 - **El Niño:** NOAA CPC, anomalía Niño 1+2 (usada con 5 semanas de retraso, como en la práctica).
 - **Mapa:** límites provinciales del Perú (juaneladio/peru-geojson, licencia MPL-2.0).
